@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A loja | Casa de Rações Tico-Tico, Mauá</title>
+  <meta name="description" content="Conheça a loja da Casa de Rações Tico-Tico, na Rua Alziro Vidoto, em Mauá (SP). Rações, medicamentos, acessórios e entrega rápida.">
+  <!-- prévia quando alguém manda o link (WhatsApp, Facebook, etc). O og:url, o og:image e o canonical precisam do endereço completo do site, então deixei prontos aqui embaixo: troca SEU-SITE.com.br pelo endereço real e tira as setinhas -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Casa de Rações Tico-Tico">
+  <meta property="og:title" content="A loja | Casa de Rações Tico-Tico, Mauá">
+  <meta property="og:description" content="Conheça a loja da Casa de Rações Tico-Tico, na Rua Alziro Vidoto, em Mauá (SP). Rações, medicamentos, acessórios e entrega rápida.">
+  <!-- <meta property="og:url" content="https://SEU-SITE.com.br/loja.html"> -->
+  <!-- <meta property="og:image" content="https://SEU-SITE.com.br/fachada-loja.jpg"> -->
+  <!-- <link rel="canonical" href="https://SEU-SITE.com.br/loja.html"> -->
+  <meta name="theme-color" content="#1f3a93">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fontes do Google: Inter pro texto e Poppins pros títulos e botões. Antes tinha a Nunito aqui, mas o CSS nem usava, então saiu. Carregar por aqui (e não por @import no CSS) deixa a página abrir mais rápido -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- link escondido: quem navega só com o teclado (Tab) usa ele pra pular o menu e ir direto pro conteúdo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- faixa escura lá no topo com os avisos rápidos e o WhatsApp -->
+  <div class="barra-info">
+    <div class="container">
+      <p>Entrega rápida &middot; Táxi pet &middot; Banho e tosa na clínica</p>
+      <p>WhatsApp <a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+    </div>
+  </div>
+
+  <!-- cabeçalho: logo + menu. Gruda no topo quando a pessoa rola (no celular ele solta) -->
+  <header class="topo">
+    <div class="container">
+      <div class="marca">
+        <a href="index.html"><img src="logo.webp" width="153" height="84" alt="Casa de Rações Tico-Tico, página inicial"></a>
+      </div>
+      <!-- truque do menu do celular: esse checkbox invisível guarda se o menu tá aberto ou fechado e o CSS faz o resto. Sem JavaScript! -->
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Abrir ou fechar o menu">
+      <label for="menu-toggle" class="menu-btn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</label>
+      <!-- menu. O aria-current="page" marca a página onde a pessoa tá (fica pintado no menu) -->
+      <nav id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="loja.html" aria-current="page">A loja</a>
+        <a href="clinica.html">Clínica</a>
+        <a href="#local">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- aqui começa o conteúdo próprio de cada página -->
+  <main id="conteudo">
+    <!-- bloco azul: texto de um lado e a foto da fachada amarela do outro. O id="local" é pra onde o "Contato" do menu rola -->
+    <section id="local" class="local">
+      <div class="container local-grade">
+        <div class="local-texto">
+          <h1>Venha conhecer a nossa loja</h1>
+          <p>É fácil reconhecer: a fachada amarela chama atenção na rua. Lá dentro você encontra rações, medicamentos e acessórios, com entrega rápida para quem não pode passar por aqui.</p>
+          <address><strong>Endereço:</strong><br>Rua Alziro Vidoto, 1-11<br>Mauá – SP, CEP 09341-270</address>
+          <!-- QUANDO TIVER O HORÁRIO: tira as setinhas da linha de baixo e escreve o horário de verdade (esse é só exemplo). Horário é a primeira coisa que cliente procura! -->
+          <!-- <p><strong>Horário:</strong> Seg a Sex, 8h às 18h</p> -->
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+          <p><strong>Telefone:</strong> <a href="tel:+551145785752">(11) 4578-5752</a></p>
+          <div class="acoes">
+            <a class="botao" href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">Falar no WhatsApp</a>
+            <a class="botao-claro" href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a>
+          </div>
+        </div>
+        <figure class="local-foto">
+          <img src="fachada-loja.jpg" alt="Fachada amarela da Casa de Rações Tico-Tico" width="512" height="384">
+        </figure>
+      </div>
+    </section>
+
+    <!-- mapa do Google embutido (não precisa de chave de API) -->
+    <section class="secao" aria-labelledby="titulo-mapa">
+      <div class="container">
+        <div class="secao-topo">
+          <div>
+            <h2 id="titulo-mapa">Como chegar</h2>
+            <p class="sub">Rua Alziro Vidoto, 1-11, Mauá – SP, CEP 09341-270</p>
+          </div>
+          <a class="ver-mais" href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Abrir no Google Maps<span class="sr"> (abre em nova aba)</span></a>
+        </div>
+        <!-- o loading="lazy" no iframe faz o mapa só carregar quando a pessoa rola até aqui, pra não pesar a página -->
+        <div class="mapa-caixa">
+          <iframe class="mapa" src="https://www.google.com/maps?q=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270&output=embed" title="Mapa com a localização da Casa de Rações Tico-Tico" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- botão verde do WhatsApp que flutua no canto da tela e acompanha a rolagem -->
+  <a class="zap" href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
+
+  <!-- rodapé: 4 colunas (quem somos, páginas, loja e clínica) + copyright. Mudou telefone ou endereço? Lembra de mudar aqui também -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <h2>Casa de Rações Tico-Tico</h2>
+        <p>Rações, medicamentos e acessórios na loja. Consultas, vacinas e cirurgias na clínica.</p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="loja.html">A loja</a></li>
+          <li><a href="clinica.html">Clínica Veterinária</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Loja</h2>
+        <p><a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+        <address>Rua Alziro Vidoto, 1-11<br>Mauá – SP, CEP 09341-270</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a></p>
+      </div>
+      <div>
+        <h2>Clínica</h2>
+        <p><a href="https://wa.me/5511910870995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20cl%C3%ADnica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 91087-0995</a></p>
+        <address>Rua Alziro Vidoto, 20 – Jardim Maringá<br>Mauá – SP, CEP 09341-270</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%2020%2C%20Jardim%20Maring%C3%A1%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a></p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="container">
+        <p>&copy; 2026 Casa de Rações Tico-Tico. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

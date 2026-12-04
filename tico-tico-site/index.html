@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa de Rações Tico-Tico | Rações, banho e tosa e clínica veterinária em Mauá</title>
+  <meta name="description" content="Casa de Rações Tico-Tico em Mauá (SP): rações, medicamentos e acessórios para cães, gatos e aves, banho e tosa, táxi pet e entrega rápida. Clínica veterinária na Rua Alziro Vidoto.">
+  <!-- prévia quando alguém manda o link (WhatsApp, Facebook, etc). O og:url, o og:image e o canonical precisam do endereço completo do site, então deixei prontos aqui embaixo: troca SEU-SITE.com.br pelo endereço real e tira as setinhas -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Casa de Rações Tico-Tico">
+  <meta property="og:title" content="Casa de Rações Tico-Tico | Rações, banho e tosa e clínica veterinária em Mauá">
+  <meta property="og:description" content="Casa de Rações Tico-Tico em Mauá (SP): rações, medicamentos e acessórios para cães, gatos e aves, banho e tosa, táxi pet e entrega rápida. Clínica veterinária na Rua Alziro Vidoto.">
+  <!-- <meta property="og:url" content="https://SEU-SITE.com.br/index.html"> -->
+  <!-- <meta property="og:image" content="https://SEU-SITE.com.br/fachada-loja.jpg"> -->
+  <!-- <link rel="canonical" href="https://SEU-SITE.com.br/index.html"> -->
+  <meta name="theme-color" content="#1f3a93">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fontes do Google: Inter pro texto e Poppins pros títulos e botões. Antes tinha a Nunito aqui, mas o CSS nem usava, então saiu. Carregar por aqui (e não por @import no CSS) deixa a página abrir mais rápido -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <!-- dados pro Google entender que isso é uma loja pet e uma clínica veterinária (ajuda nas buscas e no Maps). Mudou telefone ou endereço? Muda aqui também! -->
+  <script type="application/ld+json">
+  [
+    {"@context":"https://schema.org","@type":"PetStore","name":"Casa de Rações Tico-Tico","telephone":"+551145785752",
+     "address":{"@type":"PostalAddress","streetAddress":"Rua Alziro Vidoto, 1-11","addressLocality":"Mauá","addressRegion":"SP","postalCode":"09341-270","addressCountry":"BR"}},
+    {"@context":"https://schema.org","@type":"VeterinaryCare","name":"Clínica Veterinária Tico-Tico","telephone":"+551145115667",
+     "address":{"@type":"PostalAddress","streetAddress":"Rua Alziro Vidoto, 20","addressLocality":"Mauá","addressRegion":"SP","postalCode":"09341-270","addressCountry":"BR"}}
+  ]
+  </script>
+</head>
+<body>
+  <!-- link escondido: quem navega só com o teclado (Tab) usa ele pra pular o menu e ir direto pro conteúdo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- faixa escura lá no topo com os avisos rápidos e o WhatsApp -->
+  <div class="barra-info">
+    <div class="container">
+      <p>Entrega rápida &middot; Táxi pet &middot; Banho e tosa na clínica</p>
+      <p>WhatsApp <a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+    </div>
+  </div>
+
+  <!-- cabeçalho: logo + menu. Gruda no topo quando a pessoa rola (no celular ele solta) -->
+  <header class="topo">
+    <div class="container">
+      <div class="marca">
+        <a href="index.html"><img src="logo.webp" width="153" height="84" alt="Casa de Rações Tico-Tico, página inicial"></a>
+      </div>
+      <!-- truque do menu do celular: esse checkbox invisível guarda se o menu tá aberto ou fechado e o CSS faz o resto. Sem JavaScript! -->
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Abrir ou fechar o menu">
+      <label for="menu-toggle" class="menu-btn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</label>
+      <!-- menu. O aria-current="page" marca a página onde a pessoa tá (fica pintado no menu) -->
+      <nav id="menu" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="loja.html">A loja</a>
+        <a href="clinica.html">Clínica</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- aqui começa o conteúdo próprio de cada página -->
+  <main id="conteudo">
+
+    <!-- topão azul com a frase principal e os 2 botões. As patinhas de fundo vêm do CSS -->
+    <section class="hero">
+      <div class="container">
+        <h1>Tudo para o seu bicho, com entrega rápida</h1>
+        <p>Rações, medicamentos e acessórios para cães, gatos e aves.</p>
+        <div class="acoes">
+          <a class="botao" href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">Pedir pelo WhatsApp</a>
+          <a class="botao-claro" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- cartão branco com as 4 vantagens. O CSS puxa ele pra cima, por cima do topão azul -->
+    <section class="vantagens" aria-label="Vantagens">
+      <div class="container">
+        <ul>
+          <li><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><strong>Entrega rápida</strong><span class="texto">Peça pelo WhatsApp</span></span></li>
+          <li><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span><strong>Banho e tosa</strong><span class="texto">Na clínica, para cães e gatos</span></span></li>
+          <li><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span><strong>Clínica veterinária</strong><span class="texto">Consultas e vacinas</span></span></li>
+          <li><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span><strong>Táxi pet</strong><span class="texto">Busca e entrega do bichinho</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 cartões de categoria. Cada um leva direto pro pedaço certo da página de produtos (#racoes, #medicamentos e #acessorios) -->
+    <section id="produtos" class="secao">
+      <div class="container">
+        <div class="secao-topo">
+          <div>
+            <h2>Produtos</h2>
+            <p class="sub">O que você encontra na loja.</p>
+          </div>
+          <a class="ver-mais" href="produtos.html">Ver todos os produtos</a>
+        </div>
+        <div class="grade">
+          <!-- fotos das categorias: 900x600 já sobra. Cuidado pra não colocar foto direto da câmera aqui: pesa vários MB e deixa o site lento -->
+          <a class="cartao cartao-link" href="produtos.html#racoes">
+            <img class="cartao-foto" src="fotos-racao.jpg" alt="" width="450" height="300" loading="lazy">
+            <h3>Rações</h3>
+            <p>Marcas para filhotes, adultos e idosos, em pacotes pequenos e grandes.</p>
+          <span class="ver-cat">Ver rações</span>
+          </a>
+          <a class="cartao cartao-link" href="produtos.html#medicamentos">
+            <img class="cartao-foto" src="fotos-veterinario.jpg" alt="" width="450" height="300" loading="lazy">
+            <h3>Medicamentos</h3>
+            <p>Vermífugos, antipulgas e outros itens veterinários.</p>
+          <span class="ver-cat">Ver medicamentos</span>
+          </a>
+          <a class="cartao cartao-link" href="produtos.html#acessorios">
+            <img class="cartao-foto" src="fotos-acessorios.jpg" alt="" width="450" height="300" loading="lazy">
+            <h3>Acessórios</h3>
+            <p>Caminhas, casinhas, coleiras, comedouros e brinquedos.</p>
+          <span class="ver-cat">Ver acessórios</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- serviços. Os com etiqueta "Na clínica" são links (ficam verdes); táxi pet e entrega são só informação, sem link -->
+    <section id="servicos" class="secao secao-branca">
+      <div class="container">
+        <div class="secao-topo">
+          <div>
+            <h2>Serviços</h2>
+            <p class="sub">Os serviços com o selo “Na clínica” são feitos na nossa clínica veterinária.</p>
+          </div>
+          <a class="ver-mais" href="clinica.html">Ver a clínica</a>
+        </div>
+        <!-- cada serviço tem um ícone (SVG desenhado direto no HTML, sem arquivo de imagem). Pra trocar um ícone, troca o <svg> dentro do .servico-icone -->
+        <ul class="servicos-grade servicos-3">
+          <li>
+            <a class="servico" href="clinica.html#servicos-clinica">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+              <strong>Banho e tosa</strong>
+              <small>Seu bicho limpo e cheiroso.</small>
+              <span class="etiqueta">Na clínica</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="clinica.html#servicos-clinica">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>
+              <strong>Consultas</strong>
+              <small>Cuidado com a saúde do seu bicho.</small>
+              <span class="etiqueta">Na clínica</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="clinica.html#servicos-clinica">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
+              <strong>Exames</strong>
+              <small>Para descobrir e prevenir problemas.</small>
+              <span class="etiqueta">Na clínica</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="clinica.html#servicos-clinica">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+              <strong>Vacinas</strong>
+              <small>Proteção em dia.</small>
+              <span class="etiqueta">Na clínica</span>
+            </a>
+          </li>
+          <li>
+            <div class="servico">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+              <strong>Táxi pet</strong>
+              <small>Levamos e buscamos o seu bichinho.</small>
+            </div>
+          </li>
+          <li>
+            <div class="servico">
+              <span class="servico-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+              <strong>Entrega rápida</strong>
+              <small>Ração e acessórios na sua porta.</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- faixa amarela chamando pra conversar no WhatsApp -->
+    <section class="chamada">
+      <div class="container">
+        <div>
+          <h2>Ficou com dúvida?</h2>
+          <p>Chame no WhatsApp e a gente ajuda.</p>
+        </div>
+        <a class="botao" href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">Chamar no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- contato: um cartão pra loja e outro pra clínica, cada um com WhatsApp e telefone próprios. O id="contato" é pra onde o menu rola -->
+    <section id="contato" class="secao">
+      <div class="container">
+        <h2>Contato</h2>
+        <p class="sub">Escolha com quem você quer falar ou venha nos visitar.</p>
+        <div class="grade">
+          <article class="cartao">
+            <h3>Casa de Rações</h3>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+            <p><strong>Telefone:</strong> <a href="tel:+551145785752">(11) 4578-5752</a></p>
+            <address><strong>Endereço:</strong><br>Rua Alziro Vidoto, 1-11<br>Mauá – SP, CEP 09341-270</address>
+          <!-- QUANDO TIVER O HORÁRIO: tira as setinhas da linha de baixo e escreve o horário de verdade (esse é só exemplo). Horário é a primeira coisa que cliente procura! -->
+          <!-- <p><strong>Horário:</strong> Seg a Sex, 8h às 18h</p> -->
+            <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a> &middot; <a href="loja.html">Ver a loja</a></p>
+          </article>
+          <article class="cartao">
+            <h3>Clínica Veterinária</h3>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/5511910870995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20cl%C3%ADnica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 91087-0995</a></p>
+            <p><strong>Telefone:</strong> <a href="tel:+551145115667">(11) 4511-5667</a></p>
+            <address><strong>Endereço:</strong><br>Rua Alziro Vidoto, 20 – Jardim Maringá<br>Mauá – SP, CEP 09341-270</address>
+          <!-- QUANDO TIVER O HORÁRIO: tira as setinhas da linha de baixo e escreve o horário de verdade (esse é só exemplo). Horário é a primeira coisa que cliente procura! -->
+          <!-- <p><strong>Horário:</strong> Seg a Sex, 8h às 18h</p> -->
+            <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%2020%2C%20Jardim%20Maring%C3%A1%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a> &middot; <a href="clinica.html#local">Ver a clínica</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- botão verde do WhatsApp que flutua no canto da tela e acompanha a rolagem -->
+  <a class="zap" href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
+
+  <!-- rodapé: 4 colunas (quem somos, páginas, loja e clínica) + copyright. Mudou telefone ou endereço? Lembra de mudar aqui também -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <h2>Casa de Rações Tico-Tico</h2>
+        <p>Rações, medicamentos e acessórios na loja. Consultas, vacinas e cirurgias na clínica.</p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="loja.html">A loja</a></li>
+          <li><a href="clinica.html">Clínica Veterinária</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Loja</h2>
+        <p><a href="https://wa.me/5511934075752?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 93407-5752</a></p>
+        <address>Rua Alziro Vidoto, 1-11<br>Mauá – SP, CEP 09341-270</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%201-11%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a></p>
+      </div>
+      <div>
+        <h2>Clínica</h2>
+        <p><a href="https://wa.me/5511910870995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20cl%C3%ADnica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(11) 91087-0995</a></p>
+        <address>Rua Alziro Vidoto, 20 – Jardim Maringá<br>Mauá – SP, CEP 09341-270</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=R.%20Alziro%20Vidoto%2C%2020%2C%20Jardim%20Maring%C3%A1%2C%20Mau%C3%A1%20-%20SP%2C%2009341-270" target="_blank" rel="noopener">Como chegar<span class="sr"> (abre em nova aba)</span></a></p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="container">
+        <p>&copy; 2026 Casa de Rações Tico-Tico. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

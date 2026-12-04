@@ -1,0 +1,468 @@
+/* Tico-Tico: estilo de todas as páginas (início, produtos, loja e clínica).
+   Ordem do arquivo: variáveis → base → pedaços do layout → página de produtos → retoques finais.
+   As fontes (Inter e Poppins) vêm do <link> no <head> de cada página. */
+
+/* as cores e o arredondamento ficam aqui no topo. Quer mudar a cara do site? Mexe nessas variáveis */
+:root {
+  --principal: #1f3a93;   /* azul da loja */
+  --detalhe: #ffc400;     /* amarelo da loja */
+  --acento: #d62839;      /* vermelho da loja */
+  --fundo: #f3f6fc;
+  --texto: #1a1a1a;
+  --verde-clinica: #17695f;
+  --laranja-clinica: #ef8a3c;
+  --laranja-escuro: #a8500f;
+  --raio: 16px;
+}
+
+/* na página da clínica o <body> ganha a classe "tema-clinica", que redefine as variáveis e troca azul/amarelo por verde/laranja sem mexer em mais nada */
+.tema-clinica {
+  --principal: var(--verde-clinica);
+  --detalhe: var(--laranja-clinica);
+  --acento: var(--laranja-escuro);
+  --fundo: #eef8f6;
+}
+
+* { box-sizing: border-box; }
+
+/* scroll-padding-top: ao clicar num link tipo #servicos, a página para um pouquinho antes, pra o cabeçalho grudado não tampar o título */
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* body e main são "flex" em coluna: assim o rodapé sempre fica lá embaixo, mesmo em página curta */
+main { flex: 1; display: flex; flex-direction: column; }
+
+h1, h2, h3 { line-height: 1.2; font-weight: 800; }
+h1, h2 { color: var(--principal); font-size: 2rem; margin: 0 0 8px; }
+address { font-style: normal; }
+/* .sr = texto só pra leitor de tela: some da vista, mas é lido em voz alta */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h3 { margin: 0 0 6px; }
+p { max-width: 70ch; } /* parágrafo nunca fica largo demais (mais fácil de ler) */
+
+/* .container: o miolo centralizado, com no máximo 1080px de largura */
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.secao { padding: 64px 0; }
+.secao-branca { background: white; }
+.sub { margin: 0 0 32px; color: #444; }
+
+/* contorno vermelho quando a pessoa navega com o Tab (importante pra quem não usa mouse) */
+a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+/* o link "pular pro conteúdo" fica escondido fora da tela até receber foco */
+.pular { position: absolute; left: -999px; top: 8px; background: white; padding: 8px 16px; z-index: 100; }
+.pular:focus { left: 8px; }
+
+/* ---------- botões: botão, item do menu e zap dividem o mesmo formato de pílula ---------- */
+.botao, .botao-sec, .botao-claro, nav a, .zap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* botão principal: amarelo cheio com borda escura */
+.botao { background: var(--detalhe); color: var(--texto); border-color: var(--texto); }
+.botao:hover { background: var(--texto); color: white; }
+
+/* botão só de contorno pra fundo claro (hoje nenhuma página usa, mas deixei pronto) */
+.botao-sec { background: transparent; color: var(--principal); border-color: var(--principal); }
+.botao-sec:hover { background: var(--principal); color: white; }
+
+/* botão de contorno branco, pra usar em cima do azul/verde */
+.botao-claro { background: transparent; color: white; border-color: white; }
+.botao-claro:hover { background: white; color: var(--principal); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ---------- faixa escura bem lá no topo, em cima do menu ---------- */
+.barra-info { background: var(--texto); color: white; font-size: 0.9rem; }
+.barra-info .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 8px; padding-bottom: 8px; }
+.barra-info p { margin: 0; }
+.barra-info a { color: var(--detalhe); font-weight: 800; }
+
+/* ---------- cabeçalho com logo e menu (grudado no topo ao rolar) ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: white;
+  border-bottom: 6px solid var(--detalhe);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.topo .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 6px; padding-bottom: 6px; }
+
+.marca { margin: 0; line-height: 0; }
+.marca a { display: block; }
+/* logo com 64px de altura: com 84px o cabeçalho ficava alto demais e comia a tela */
+.marca img { height: 64px; width: auto; display: block; }
+
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a { color: var(--texto); padding: 8px 16px; }
+nav a:hover { background: var(--fundo); border-color: var(--principal); color: var(--principal); }
+nav a[aria-current="page"] { background: var(--principal); color: white; }
+
+/* ---------- topão azul da home e da clínica, com patinhas desenhadas no fundo (é um SVG embutido, não precisa de arquivo) ---------- */
+.hero {
+  background-color: var(--principal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='white' fill-opacity='.09'%3E%3Cellipse cx='40' cy='52' rx='15' ry='12'/%3E%3Ccircle cx='21' cy='36' r='6'/%3E%3Ccircle cx='34' cy='25' r='6'/%3E%3Ccircle cx='50' cy='25' r='6'/%3E%3Ccircle cx='62' cy='36' r='6'/%3E%3Cg transform='translate(80 80) rotate(25 40 52)'%3E%3Cellipse cx='40' cy='52' rx='15' ry='12'/%3E%3Ccircle cx='21' cy='36' r='6'/%3E%3Ccircle cx='34' cy='25' r='6'/%3E%3Ccircle cx='50' cy='25' r='6'/%3E%3Ccircle cx='62' cy='36' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color: white;
+  padding: 72px 0 112px;
+}
+.hero .container { text-align: center; }
+.hero h1 { color: white; font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 auto 16px; max-width: 24ch; }
+.hero p { font-size: 1.2rem; margin: 0 auto; }
+.hero .acoes { justify-content: center; }
+
+/* ---------- cartão das 4 vantagens: a margem negativa faz ele subir por cima do topão ---------- */
+.vantagens { margin-top: -56px; position: relative; z-index: 2; }
+.vantagens ul {
+  list-style: none;
+  margin: 0;
+  padding: 24px;
+  background: white;
+  border-radius: var(--raio);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.vantagens li { display: flex; align-items: center; gap: 14px; }
+.vantagens strong { display: block; color: var(--principal); }
+.vantagens span.texto { font-size: 0.92rem; color: #444; line-height: 1.3; display: block; }
+
+.icone {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--fundo);
+  color: var(--principal);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- cartões brancos (categorias e contato). A grade se ajusta sozinha: cabem quantos couberem na linha, com no mínimo 240px cada ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+.cartao {
+  background: white;
+  border-radius: var(--raio);
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  border-top: 5px solid var(--detalhe);
+  padding: 24px;
+}
+.cartao h3 { color: var(--principal); font-size: 1.2rem; }
+.cartao p { margin: 0 0 8px; }
+.cartao a:not(.botao):not(.botao-sec) { color: var(--principal); font-weight: 800; }
+.cartao a:not(.botao):not(.botao-sec):hover { color: var(--acento); }
+
+
+/* título da seção com o link "ver mais" empurrado pra direita (no celular ele quebra pra baixo) */
+.secao-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
+.secao-topo .sub { margin: 0; }
+.ver-mais { color: var(--principal); font-weight: 800; text-underline-offset: 4px; padding: 8px 0; }
+.ver-mais:hover { color: var(--acento); }
+
+/* ---------- quadradinhos de serviços ---------- */
+.servicos-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+
+.servico {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  background: white;
+  border-radius: var(--raio);
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  border-top: 5px solid var(--detalhe);
+  padding: 20px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.servico strong { font-size: 1.1rem; color: var(--principal); }
+.servico small { font-size: 0.92rem; color: #444; }
+
+/* a home tem 6 serviços, então 3 colunas fecham certinho (2 linhas, sem sobrar nenhum sozinho). Se adicionar ou tirar serviço, ajusta isso! */
+.servicos-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* os serviços que viram link pra clínica: borda verde, etiqueta e um "pulinho" quando passa o mouse */
+a.servico { border-color: var(--verde-clinica); }
+a.servico strong { color: var(--verde-clinica); }
+a.servico:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+a.servico { transition: transform 0.15s, box-shadow 0.15s; }
+
+.etiqueta {
+  align-self: flex-start;
+  margin-top: 10px;
+  background: var(--verde-clinica);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- faixa amarela chamando pro WhatsApp ---------- */
+.chamada { background: var(--detalhe); padding: 40px 0; }
+.chamada .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.chamada h2 { color: var(--texto); margin: 0; font-size: 1.6rem; }
+.chamada p { margin: 4px 0 0; }
+.chamada .botao { background: var(--texto); color: white; border-color: var(--texto); }
+.chamada .botao:hover { background: white; color: var(--texto); }
+
+/* ---------- bloco azul (ou verde, na clínica) com texto de um lado e foto da fachada do outro. No celular a foto desce pra baixo do texto ---------- */
+.local {
+  background-color: var(--principal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='white' fill-opacity='.09'%3E%3Cellipse cx='40' cy='52' rx='15' ry='12'/%3E%3Ccircle cx='21' cy='36' r='6'/%3E%3Ccircle cx='34' cy='25' r='6'/%3E%3Ccircle cx='50' cy='25' r='6'/%3E%3Ccircle cx='62' cy='36' r='6'/%3E%3Cg transform='translate(80 80) rotate(25 40 52)'%3E%3Cellipse cx='40' cy='52' rx='15' ry='12'/%3E%3Ccircle cx='21' cy='36' r='6'/%3E%3Ccircle cx='34' cy='25' r='6'/%3E%3Ccircle cx='50' cy='25' r='6'/%3E%3Ccircle cx='62' cy='36' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color: white;
+  padding: 64px 0;
+}
+.local-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.local-texto { max-width: 520px; }
+.local-texto h1, .local-texto h2 { color: white; font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 16px; } /* margem maior: o título não fica colado no parágrafo */
+.local-texto p, .local-texto address { margin: 0 0 12px; }
+.local-texto a:not(.botao):not(.botao-claro) { color: white; font-weight: 800; text-underline-offset: 3px; }
+.local-texto a:not(.botao):not(.botao-claro):hover { color: var(--detalhe); }
+.local-texto .botao:hover { background: white; color: var(--texto); }
+.local-foto { margin: 0; }
+.local-foto img { display: block; width: 100%; height: auto; border-radius: var(--raio); border: 4px solid white; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+
+.mapa-caixa { border-radius: var(--raio); overflow: hidden; border: 2px solid rgba(0, 0, 0, 0.12); background: #e5e5e5; }
+.mapa { display: block; width: 100%; height: 380px; border: 0; }
+
+/* ---------- menu do celular: o botão "Menu" só aparece em tela pequena (a regra que abre e fecha fica lá embaixo, junto do checkbox) ---------- */
+.menu-btn { display: none; align-items: center; gap: 8px; min-height: 46px; padding: 8px 18px; background: white; color: var(--principal); border: 2px solid var(--principal); border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
+.menu-btn:hover { background: var(--principal); color: white; }
+
+/* ---------- botão verde do WhatsApp que flutua no canto (position: fixed = não sai da tela quando rola) ---------- */
+.zap {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  background: #11772f;
+  color: white;
+  border-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.zap:hover { background: var(--texto); }
+.zap { gap: 8px; }
+
+/* ---------- rodapé escuro ---------- */
+.rodape { background: var(--texto); color: white; padding: 48px 0 0; }
+.rodape-grade { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.3fr; gap: 32px; padding-bottom: 32px; }
+.rodape h2 { color: var(--detalhe); font-size: 1.1rem; margin-bottom: 12px; }
+.rodape p, .rodape address { margin: 0 0 8px; }
+.rodape ul { list-style: none; margin: 0; padding: 0; }
+.rodape li { margin-bottom: 4px; }
+.rodape a { color: white; text-underline-offset: 3px; }
+.rodape a:hover { color: var(--detalhe); }
+.rodape-fim { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 16px 0; font-size: 0.9rem; }
+.rodape-fim p { margin: 0; max-width: none; }
+
+/* ---------- ajustes pra tablet e celular (a tela vai diminuindo de cima pra baixo) ---------- */
+@media (max-width: 900px) {
+  .servicos-3 { grid-template-columns: repeat(2, 1fr); }
+  .rodape-grade { grid-template-columns: 1fr 1fr; }
+  .local-grade { grid-template-columns: 1fr; gap: 32px; }
+  .local-texto { max-width: none; }
+  .local-foto { max-width: 560px; }
+}
+
+@media (max-width: 860px) {
+  /* abaixo de 860px o menu vira botão. Não usa JavaScript: é um checkbox escondido que abre e fecha o menu */
+  .menu-btn { display: inline-flex; }
+  nav { display: none; width: 100%; flex-direction: column; gap: 4px; padding-bottom: 8px; }
+  .menu-check:checked ~ nav { display: flex; }
+  nav a { justify-content: flex-start; border-radius: 12px; }
+}
+
+@media (max-width: 700px) {
+  .servicos-3 { grid-template-columns: 1fr; }
+  .topo { position: static; } /* no celular o cabeçalho não gruda, senão come espaço demais da tela */
+  .marca img { height: 56px; width: auto; }
+  .container { padding: 0 20px; }
+  h1, h2 { font-size: 1.7rem; }
+  .secao { padding: 48px 0; }
+  .hero { padding: 48px 0 88px; }
+  .vantagens ul { grid-template-columns: 1fr 1fr; padding: 16px; gap: 16px; }
+  .vantagens li { flex-direction: column; text-align: center; }
+  .rodape-grade { grid-template-columns: 1fr; gap: 24px; }
+  .rodape-fim { padding-bottom: 80px; } /* dá um respiro embaixo pro botão do zap não tampar o copyright */
+  .local { padding: 48px 0; }
+  .mapa { height: 300px; }
+  .acoes .botao, .acoes .botao-sec, .acoes .botao-claro { width: 100%; }
+  .chamada .botao { width: 100%; }
+  .barra-info .container { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 380px) {
+  .vantagens ul { grid-template-columns: 1fr; }
+  .zap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* em tela minúscula o texto "WhatsApp" some e fica só o ícone */
+  .zap { padding: 10px 14px; }
+}
+
+
+/* ---------- página de produtos: topo, filtros e grade de cards ---------- */
+.topo-pagina { background: white; border-bottom: 2px solid rgba(0, 0, 0, 0.06); padding: 40px 0 32px; }
+.topo-pagina h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.topo-pagina p { margin: 0; font-size: 1.1rem; color: #333; }
+
+.catalogo { padding-top: 32px; }
+.filtros { background: white; border: 2px solid rgba(0, 0, 0, 0.08); border-radius: var(--raio); padding: 20px; margin-bottom: 28px; }
+.filtro-rotulo { display: block; font-weight: 800; font-size: 0.9rem; color: var(--principal); margin-bottom: 6px; }
+.filtro-linha { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 16px; }
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.grade-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.produto { display: flex; flex-direction: column; background: white; border: 2px solid rgba(0, 0, 0, 0.08); border-radius: var(--raio); overflow: hidden; }
+.produto-img { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--fundo); color: var(--principal); border-bottom: 5px solid var(--detalhe); }
+.produto-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.produto-corpo { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.produto h3 { color: var(--principal); font-size: 1.2rem; margin: 8px 0 4px; }
+.produto p { margin: 0 0 8px; }
+.produto .desc { color: #333; font-size: 0.97rem; }
+.produto .marca-prod { font-weight: 800; font-size: 0.9rem; color: #444; }
+.produto .preco { font-weight: 800; font-size: 1.15rem; margin-top: auto; padding-top: 8px; }
+.produto .preco.consulte { font-size: 0.95rem; color: #444; }
+.produto .botao { margin-top: 10px; width: 100%; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--principal); color: white; }
+.tag-animal { background: var(--fundo); color: var(--principal); border: 1px solid var(--principal); }
+
+.sem-resultado { background: white; border: 2px dashed rgba(0, 0, 0, 0.2); border-radius: var(--raio); padding: 32px; text-align: center; }
+.sem-resultado h2 { font-size: 1.4rem; }
+.sem-resultado p { margin: 0 auto; }
+.sem-resultado .acoes { justify-content: center; }
+.aviso-prod { margin-top: 32px; padding: 16px 20px; background: white; border-left: 5px solid var(--detalhe); border-radius: 8px; font-size: 0.95rem; }
+.aviso-prod p { margin: 0 0 6px; max-width: none; }
+.aviso-prod p:last-child { margin: 0; }
+.aviso-prod a { color: var(--principal); font-weight: 800; }
+
+/* os 3 cartões da home que são links inteiros pro catálogo (sobem um pouquinho no hover) */
+a.cartao-link { display: block; color: inherit; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+a.cartao-link:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.ver-cat { display: inline-block; margin-top: 4px; color: var(--principal); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .filtros { padding: 16px; }
+  .grade-produtos { grid-template-columns: 1fr; }
+  .sem-resultado { padding: 24px 16px; }
+}
+
+/* na clínica não tem o cartão de vantagens em cima do topão, então o topão não precisa de tanta folga embaixo */
+.tema-clinica .hero { padding-bottom: 72px; }
+
+
+/* ================= retoques de acabamento =================
+   Vem depois de tudo, então estas regras ganham das de cima quando brigam: fonte nova, cantos menos redondos, sombrinhas */
+body { color: #1c2333; } /* texto num azul bem escuro em vez de preto puro: fica mais suave de ler */
+/* Poppins nos títulos, botões e menu (o texto corrido já é Inter, lá no body) */
+h1, h2, h3, .botao, .botao-sec, .botao-claro, nav a, .menu-btn, .zap { font-family: "Poppins", "Inter", system-ui, sans-serif; }
+/* text-wrap: balance deixa as linhas dos títulos mais parecidas em tamanho, sem sobrar palavrinha sozinha */
+h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+/* a faixa do topo usa uma versão mais escura da cor principal: azul na loja, verde na clínica */
+.barra-info { background: color-mix(in srgb, var(--principal) 78%, black); }
+.topo { border-bottom: 1px solid #e3e7ef; box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06); }
+nav a { font-weight: 600; font-size: 0.98rem; }
+.hero h1 { font-weight: 700; }
+.botao, .botao-sec, .botao-claro { border-radius: 10px; font-weight: 600; border-width: 2px; }
+/* cartões com cantos de 14px e uma sombra bem sutil */
+.cartao, .servico, .produto, .filtros, .aviso-prod, .vantagens ul { border-radius: 14px; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
+a.cartao-link, .produto { transition: box-shadow 0.2s, transform 0.2s; }
+a.cartao-link:hover, .produto:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 24, 40, 0.14); }
+.rodape { border-top: 4px solid var(--detalhe); }
+
+/* foto dos cartões de categoria da home: sempre 3:2, cortada pra caber (object-fit: cover) */
+.cartao-foto { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin: 0 0 14px; }
+
+/* botão "Perguntar no WhatsApp" dos produtos */
+.produto .botao { font-size: 0.98rem; }
+
+/* a faixinha amarela do topo dos cartões é um ::before dentro do cartão. Se fosse border-top, ela fazia um arco feio nos cantos arredondados */
+.cartao, .servico { position: relative; overflow: hidden; border-top-width: 1px; border-top-color: #e3e7ef; }
+.cartao::before, .servico::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--detalhe); }
+a.servico { border-top-color: var(--verde-clinica); }
+a.servico::before { background: var(--verde-clinica); }
+
+/* ===== menu do celular e filtros funcionando só com CSS (sem JavaScript) =====
+   A ideia: um <input> escondido + um <label> que parece botão. Quando o input tá marcado (:checked), o CSS muda o visual e mostra ou esconde as coisas. */
+.menu-check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.menu-check:checked + .menu-btn, .menu-btn:hover { background: var(--principal); color: white; }
+.menu-check:focus-visible + .menu-btn { outline: 3px solid var(--acento); outline-offset: 3px; }
+.filtro-bloco { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filtro-rotulo { padding: 0; }
+/* o input some da vista (mas continua alcançável pelo teclado); quem aparece é o label, que faz o papel de botão */
+.filtro input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.filtro label { display: inline-flex; align-items: center; min-height: 42px; padding: 6px 18px; font-family: "Poppins", "Inter", sans-serif; font-weight: 600; color: var(--principal); background: white; border: 2px solid var(--principal); border-radius: 999px; cursor: pointer; }
+.filtro label:hover { background: var(--fundo); }
+.filtro input:checked + label { background: var(--principal); color: white; }
+.filtro input:focus-visible + label { outline: 3px solid var(--acento); outline-offset: 3px; }
+/* o filtro em si: se "Rações" tá marcado, esconde todo produto que NÃO tem data-cat="racoes". Mesma lógica pros outros.
+   O [data-ani~="caes"] quer dizer "tem a palavra caes na lista" (por isso um produto pode ter vários animais, separados por espaço) */
+.catalogo:has(#cat-racoes:checked) .produto:not([data-cat="racoes"]),
+.catalogo:has(#cat-medicamentos:checked) .produto:not([data-cat="medicamentos"]),
+.catalogo:has(#cat-acessorios:checked) .produto:not([data-cat="acessorios"]),
+.catalogo:has(#ani-caes:checked) .produto:not([data-ani~="caes"]),
+.catalogo:has(#ani-gatos:checked) .produto:not([data-ani~="gatos"]),
+.catalogo:has(#ani-aves:checked) .produto:not([data-ani~="aves"]) { display: none; }
+/* a mensagem "Não temos esse item" começa escondida. Hoje só existe UMA combinação sem produto: Medicamentos + Aves.
+   Cadastrou um medicamento pra aves? Apaga a regra de baixo. Criou outra combinação vazia? Copia a regra de baixo e ajusta os ids. */
+.sem-resultado { display: none; }
+.catalogo:has(#cat-medicamentos:checked):has(#ani-aves:checked) .sem-resultado { display: block; }
+
+/* campo de busca que na verdade manda o texto digitado pro WhatsApp (o formulário aponta pra wa.me) */
+.busca-wa { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e3e7ef; }
+.busca-wa label { display: block; font-weight: 700; font-size: 0.95rem; color: var(--principal); margin-bottom: 8px; }
+.busca-wa-linha { display: flex; gap: 10px; }
+.busca-wa input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 18px; font: inherit; border: 2px solid #8a93a6; border-radius: 10px; background: white; color: var(--texto); }
+.busca-wa input:focus { outline: 3px solid var(--acento); outline-offset: 2px; border-color: var(--principal); }
+@media (max-width: 520px) { .busca-wa-linha { flex-direction: column; } .busca-wa .botao { width: 100%; } }
+
+
+/* ================= versão final: ajustes visuais =================
+   Tudo daqui pra baixo vem por último, então ganha das regras de cima quando elas brigam. */
+
+/* ---------- ícone redondinho no topo de cada cartão de serviço (o SVG fica direto no HTML) ---------- */
+.servico-icone { width: 40px; height: 40px; margin-bottom: 8px; border-radius: 10px; background: var(--fundo); color: var(--principal); display: grid; place-items: center; }
+a.servico .servico-icone { color: var(--verde-clinica); } /* os que são link pra clínica ficam verdes, igual o resto do cartão */
+
+/* o logo da clínica tem letrinha miúda no arco, então ganha um pouco mais de altura que o da loja */
+.tema-clinica .marca img { height: 72px; }
+
+/* ---------- cartão "não achou?" da página de produtos ---------- */
+/* span 2 = ocupa 2 colunas, e assim fecha a última linha (10 produtos + este cartão = 4 linhas certinhas de 3) */
+.cta-card { grid-column: span 2; justify-content: center; padding: 28px; background: var(--principal); border-color: var(--principal); color: white; }
+/* bolinha com ícone de conversa em cima do título, pra o cartão não ficar com cara de bloco azul vazio */
+.cta-card .servico-icone { width: 56px; height: 56px; margin-bottom: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: white; }
+.cta-card h3 { color: white; font-size: 1.35rem; margin: 0 0 6px; }
+.cta-card p { margin: 0 0 14px; }
+.cta-card .botao { align-self: flex-start; width: auto; margin-top: 4px; }
+@media (max-width: 700px) {
+  .cta-card { grid-column: auto; padding: 22px 20px; } /* no celular a grade tem 1 coluna só, então não pode pedir 2 */
+  .cta-card .botao { align-self: stretch; width: 100%; }
+  .cartao-foto { aspect-ratio: 16 / 9; } /* fotos das categorias da home mais baixinhas no celular, pra rolagem não ficar enorme */
+}
